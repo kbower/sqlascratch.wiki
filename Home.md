@@ -5,11 +5,12 @@ to anchor:  [link to anchor](LinkTest#technologystack)
 
 Another to anchor:  LinkTest#technologystack
 
-yet: [LinkTest]
+yet: [another one](LinkTest)
 ```
 
 to anchor:  [link to anchor](LinkTest#technologystack)
 
 Another to anchor:  LinkTest#technologystack
 
-yet: [LinkTest]
+yet: [another one](LinkTest)
+
