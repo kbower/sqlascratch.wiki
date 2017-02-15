@@ -23,5 +23,26 @@ Here is a bunch of text
             retval = u"[[%s]]" % wikititle
         if anchor:
 ```
+## Section Two
+
+MOre text.
+
+More Code
+```python
+    def _image_formatter(self, match, fullmatch):
+        imagefn = fullmatch.group('imagefn').split(",", 1)[0].strip()
+        return u"![{0}](tracattachments/{1}/{0})"\
+            .format(imagefn, currentwiki)
+
+    def _svn_rev(self, match, revision):
+        if _gitpath:
+            git_commit = self.git_commit_from_svn_rev(revision)
+            if git_commit:
+                # [r1233](../commit/1458f373a79e332c7ad81caa3ea3b6a63f588be1)
+                if match[0] == '[' and match[-1] == ']':
+                    match = match[1:-1]
+                return u"[%s](../commit/%s)" % (match, git_commit)
+        return match
+```
 
 ## <a name="technologystack"></a> 1.0 Technology Stack
