@@ -48,3 +48,32 @@ More Code
 ```
 
 ## <a name="technologystack"></a> 1.0 Technology Stack
+
+more
+text
+```python
+    def git_commit_from_svn_rev(self, svn_rev):
+        if svn_rev in _svn_cache:
+            return _svn_cache[svn_rev]
+        # Find git commit for svn revision
+        val = self._command_from_trunk([
+            'git',
+            'log',
+            '--no-color',
+            '--pretty=format:%H',
+            '--grep=git-svn-id: .*trunk@%s ' % svn_rev])[0] or None
+        _svn_cache[svn_rev] = val
+        return val
+
+    def _command_from_trunk(self, cmd):
+        os.chdir(_gitpath)
+        from subprocess import Popen, PIPE
+        return Popen(cmd, stdout=PIPE, stderr=PIPE).communicate()        
+
+    def _indirect_tag_handler(self, match, tag):
+        """Handle binary inline style tags (indirect way, 0.12)"""
+        if self.tag_open_p(tag):
+            return self.close_tag(tag)
+        else:
+            return self.open_tag(tag)
+```
