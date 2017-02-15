@@ -1,3 +1,3 @@
 Welcome to the sqlascratch wiki! [[LinkTest]]
 
-Another to anchor:  [LinkTest](#technologystack)
+Another to anchor:  [link to anchor|LinkTest](#technologystack)
